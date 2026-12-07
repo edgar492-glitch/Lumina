@@ -1,0 +1,88 @@
+CREATE TABLE MoodEntryEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    moodScore INTEGER NOT NULL,
+    energyLevel TEXT NOT NULL,
+    note TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+CREATE TABLE MicroTaskEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    energyLevel TEXT NOT NULL,
+    isCompleted INTEGER NOT NULL DEFAULT 0,
+    dateStr TEXT NOT NULL
+);
+
+-- Queries for Mood Entries
+insertMood:
+INSERT INTO MoodEntryEntity(moodScore, energyLevel, note, timestamp)
+VALUES (?, ?, ?, ?);
+
+selectAllMoods:
+SELECT * FROM MoodEntryEntity ORDER BY timestamp DESC;
+
+deleteAllMoods:
+DELETE FROM MoodEntryEntity;
+
+-- Queries for Micro Tasks
+insertTask:
+INSERT INTO MicroTaskEntity(title, energyLevel, isCompleted, dateStr)
+VALUES (?, ?, ?, ?);
+
+selectTasksByDate:
+SELECT * FROM MicroTaskEntity WHERE dateStr = ?;
+
+updateTaskCompletion:
+UPDATE MicroTaskEntity SET isCompleted = ? WHERE id = ?;
+
+deleteAllTasks:
+DELETE FROM MicroTaskEntity;
+
+CREATE TABLE DayRecordEntity (
+    date TEXT NOT NULL PRIMARY KEY,
+    tasksCompleted INTEGER NOT NULL,
+    mood INTEGER NOT NULL
+);
+
+selectAllDayRecords:
+SELECT * FROM DayRecordEntity ORDER BY date ASC;
+
+upsertDayRecord:
+INSERT OR REPLACE INTO DayRecordEntity(date, tasksCompleted, mood)
+VALUES (?, ?, ?);
+
+deleteAllDayRecords:
+DELETE FROM DayRecordEntity;
+
+CREATE TABLE SafetyPlanEntity (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    distractions TEXT NOT NULL,
+    safePlaces TEXT NOT NULL,
+    trustedContactName TEXT NOT NULL,
+    trustedContactPhone TEXT NOT NULL
+);
+
+selectSafetyPlan:
+SELECT * FROM SafetyPlanEntity WHERE id = 1;
+
+upsertSafetyPlan:
+INSERT OR REPLACE INTO SafetyPlanEntity(id, distractions, safePlaces, trustedContactName, trustedContactPhone)
+VALUES (1, ?, ?, ?, ?);
+
+CREATE TABLE ChatMessage (
+    id TEXT NOT NULL PRIMARY KEY,
+    role TEXT NOT NULL CHECK (role IN ('user', 'model')),
+    content TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+selectAllChatMessages:
+SELECT * FROM ChatMessage ORDER BY timestamp ASC;
+
+insertChatMessage:
+INSERT INTO ChatMessage(id, role, content, timestamp)
+VALUES (?, ?, ?, ?);
+
+deleteAllChatMessages:
+DELETE FROM ChatMessage;
